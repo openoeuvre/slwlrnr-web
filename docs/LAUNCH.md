@@ -135,7 +135,7 @@ These shape the build. Each is a short conversation, not a project.
 | | Item | Owner | Gate |
 |---|---|---|---|
 | [x] | **Git repository** — local repo initialised, first commit made; push to a private GitHub repo | M+C | L |
-| [~] | Vercel project, environment variables per environment (dev / preview / prod) | M+C | L |
+| [x] | Vercel project live at https://slwlrnr-web-beta.vercel.app — Shopify, Supabase, Stripe (test) env vars set; Stripe webhook endpoint → Vercel; sign-in, membership and billing portal verified there. Swap to live Stripe keys + new live webhook at launch | M+C | L |
 | [x] | ~~Vercel Deployment Protection until real auth ships~~ — real auth and billing are in; dev grants are off in production builds | M | L |
 | [x] | Production build passes (`npm run build`) — 52 pages, gallery prerendered from Shopify, refreshes every 5 min | C | L |
 | [ ] | Error monitoring (e.g. Sentry) on site + engine | C | L |
