@@ -22,7 +22,9 @@ Locally it can be left unset.
 Keep this module free of torch and FastAPI at import time: the GPU image has
 no FastAPI and the web image has no torch.
 """
-from __future__ import annotations
+# No `from __future__ import annotations` here: FastAPI reads the endpoint
+# annotations at runtime, and UploadFile is imported inside build_app(), so
+# string annotations can't be resolved ("TypeAdapter ... is not fully defined").
 
 import base64
 import hmac
