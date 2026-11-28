@@ -78,14 +78,14 @@ These shape the build. Each is a short conversation, not a project.
 
 | | Item | Owner | Gate |
 |---|---|---|---|
-| [ ] | Deploy `inference/` to Modal; set `INFERENCE_URL` in Vercel | M+C | L |
-| [ ] | **Fix the engine blocking itself:** `/blend` runs the model synchronously inside an async handler, so one blend freezes every other request (including `/systems`). Wrap in a threadpool, or let Modal scale per request | C | L |
-| [ ] | Job + polling for `/api/create` — blends take 15–60 s, near Vercel's function limits | C | L |
-| [ ] | Upload size: Vercel caps request bodies at ~4.5 MB. Downscale sources in the browser before upload | C | L |
+| [~] | Deploy the engine to Modal; set `INFERENCE_URL` + `INFERENCE_KEY` in Vercel. Engine moved to `engine/`; `modal_app.py` built (A10G, scales to zero, bearer key). Steps in `docs/ENGINE.md` | M+C | L |
+| [x] | Engine no longer blocks itself: local blends run in a worker thread and the port opens before the model loads; on Modal, the web API and GPU are separate | C | L |
+| [x] | Blends are jobs: `/api/create` starts one (202 + id), browser polls `/api/create/jobs/[id]`; owner-checked via `create_jobs` (migration 0004) | C | L |
+| [x] | Upload/response size: sources shrunk in the browser to 1536 px JPEG; results returned as JPEG (q95) | C | L |
 | [x] | Per-user free-tier daily cap — counted in Supabase, enforced in `/api/create` and in the database | C | L |
-| [ ] | Rate limiting on `/api/create` for every tier — GPU time is the one cost that scales with abuse | C | L |
+| [x] | Rate limits, every tier: free 1 running / 10 per hour (+ 5/day), Studio 2 running / 40 per hour. Free blend counted atomically at start, refunded on failure | C | L |
 | [ ] | Content safety: an upload/output filter. Users supply arbitrary images; you are hosting and processing them ⚖ | M+C | L |
-| [ ] | Cost guardrail: Modal spend alert + hard monthly cap | M | L |
+| [~] | Cost guardrail: at most 2 GPUs at once (`SLWLRNR_MAX_GPUS`) — done. Modal budget / spend alert in the dashboard — Michael | M | L |
 | [ ] | Saved blends: `blends` table + storage bucket | C | S |
 | [ ] | Upscaler for Studio print-resolution downloads (`upscale.py` is a stub) — the Studio paywall copy currently mentions it as "to follow" | C | S |
 

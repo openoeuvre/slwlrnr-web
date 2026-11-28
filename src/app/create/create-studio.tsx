@@ -12,13 +12,46 @@
  *  - No standalone header or dev tier toggle. Tier comes from the session,
  *    and the server enforces it — this component only reflects it.
  *  - The catalogue is fetched server-side and passed in.
+ *  - Blends are jobs: POST starts one, then we poll until it's done. Sources
+ *    are shrunk in the browser first (Vercel caps request bodies at 4.5 MB).
  */
+
+const POLL_MS = 2000;
+const SLOW_AFTER_S = 12; // after this, explain the cold start
+const GIVE_UP_S = 6 * 60;
+
+/** Shrink an image to UPLOAD.maxPx on its long edge, as JPEG. */
+async function shrink(file: File): Promise<Blob> {
+  const url = URL.createObjectURL(file);
+  try {
+    const img = new Image();
+    img.src = url;
+    await img.decode();
+    const w = img.naturalWidth;
+    const h = img.naturalHeight;
+    const scale = Math.min(1, UPLOAD.maxPx / Math.max(w, h));
+    if (scale === 1 && file.type === "image/jpeg" && file.size < 1_500_000) return file;
+    const canvas = document.createElement("canvas");
+    canvas.width = Math.round(w * scale);
+    canvas.height = Math.round(h * scale);
+    canvas.getContext("2d")!.drawImage(img, 0, 0, canvas.width, canvas.height);
+    const blob = await new Promise<Blob | null>((res) =>
+      canvas.toBlob(res, "image/jpeg", UPLOAD.jpegQuality),
+    );
+    if (!blob) throw new Error("encode failed");
+    return blob;
+  } finally {
+    URL.revokeObjectURL(url);
+  }
+}
+
+const sleep = (ms: number) => new Promise((r) => setTimeout(r, ms));
 
 import { useEffect, useRef, useState } from "react";
 import Link from "next/link";
 import { useRouter } from "next/navigation";
 import { Button } from "@/components/ui";
-import { SOURCES, STUDIO } from "@/lib/create/config";
+import { SOURCES, STUDIO, UPLOAD } from "@/lib/create/config";
 import { useSession } from "@/lib/session";
 import type { BlendResponse, SystemsResponse } from "@/lib/create/types";
 
@@ -45,6 +78,7 @@ export function CreateStudio({
   const [direction, setDirection] = useState("");
 
   const [loading, setLoading] = useState(false);
+  const [elapsed, setElapsed] = useState(0);
   const [result, setResult] = useState<BlendResponse | null>(null);
   const [error, setError] = useState<string | null>(null);
 
@@ -81,27 +115,60 @@ export function CreateStudio({
   async function create() {
     if (files.length < MIN || files.length > MAX) return;
     setLoading(true);
+    setElapsed(0);
     setError(null);
     setResult(null);
+    const started = Date.now();
+    const tick = setInterval(() => setElapsed(Math.floor((Date.now() - started) / 1000)), 1000);
     try {
+      let blobs: Blob[];
+      try {
+        blobs = await Promise.all(files.map(shrink));
+      } catch {
+        setError("One of the images couldn't be read by your browser. Try a JPEG or PNG.");
+        return;
+      }
+      if (blobs.reduce((n, b) => n + b.size, 0) > UPLOAD.maxBytesTotal) {
+        setError("The images are too large together. Try smaller ones.");
+        return;
+      }
+
       const fd = new FormData();
-      files.forEach((f) => fd.append("images", f));
+      blobs.forEach((b, i) => fd.append("images", b, `source-${i + 1}.jpg`));
       // No tier field: the server decides from the session.
       fd.append("system", studio ? selected : "signature");
       fd.append("num_images", String(studio ? variations : 1));
       if (studio && seed.trim()) fd.append("seed", seed.trim());
       if (studio && direction.trim()) fd.append("extra_prompt", direction.trim());
 
-      const r = await fetch("/api/create", { method: "POST", body: fd });
-      const data = await r.json();
-      if (!r.ok) setError(data.error || "The blend didn't complete.");
-      else {
-        setResult(data as BlendResponse);
-        refreshSession(); // updates the free-blend count
+      const start = await fetch("/api/create", { method: "POST", body: fd });
+      const job = await start.json().catch(() => ({}));
+      if (!start.ok || !job.jobId) {
+        setError(job.error || "The blend couldn't start.");
+        return;
       }
+      refreshSession(); // the free count is taken when the job starts
+
+      while (Date.now() - started < GIVE_UP_S * 1000) {
+        await sleep(POLL_MS);
+        const r = await fetch(`/api/create/jobs/${encodeURIComponent(job.jobId)}`, {
+          cache: "no-store",
+        });
+        if (r.status === 202) continue;
+        const data = await r.json().catch(() => ({}));
+        if (r.ok && data.status === "done") {
+          setResult(data as BlendResponse);
+        } else {
+          setError(data.error || "The blend didn't complete.");
+          refreshSession(); // a failed free blend is given back
+        }
+        return;
+      }
+      setError("This blend is taking far longer than it should. Please try again.");
     } catch {
-      setError("Couldn't reach the studio. Check that the inference service is running.");
+      setError("Lost the connection to the studio. Check your connection and try again.");
     } finally {
+      clearInterval(tick);
       setLoading(false);
     }
   }
@@ -332,7 +399,11 @@ export function CreateStudio({
             <div className="relative flex aspect-square items-center justify-center overflow-hidden border border-rule bg-wash">
               {loading && <div className="sweep absolute inset-0" aria-hidden />}
               <p className="label relative text-faint">
-                {loading ? "The plate is developing…" : "Your blend appears here"}
+                {loading
+                  ? elapsed >= SLOW_AFTER_S
+                    ? `Starting the engine — the first blend after a quiet spell takes a minute or two. ${elapsed}s`
+                    : "The plate is developing…"
+                  : "Your blend appears here"}
               </p>
             </div>
           )}
@@ -353,7 +424,7 @@ export function CreateStudio({
                       </span>
                       <a
                         href={src}
-                        download={`slwlrnr-${result.system}-${result.seed}-${i + 1}.png`}
+                        download={`slwlrnr-${result.system}-${result.seed}-${i + 1}.jpg`}
                         className="label link-underline text-ink"
                       >
                         Download

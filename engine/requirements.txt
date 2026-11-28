@@ -1,0 +1,22 @@
+# The Create engine, for local development on your Mac.
+#
+# Versions match production exactly (pinned in modal_app.py). Keep the two in
+# step: change both, test locally, then deploy.
+
+# --- Service ---
+fastapi==0.141.1
+uvicorn[standard]==0.52.4
+python-multipart==0.0.32
+Pillow==12.3.0
+
+# --- Engine (slwlrnr_blend) ---
+# Runs on Apple Silicon via MPS (server.py sets SLWLRNR_DEVICE=mps).
+torch==2.13.0
+diffusers==0.40.0
+transformers==5.15.1
+accelerate==1.14.0
+safetensors==0.8.0
+huggingface_hub==1.28.0
+
+# --- Deploying to Modal ---
+modal>=1.0

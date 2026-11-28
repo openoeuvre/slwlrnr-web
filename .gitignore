@@ -19,3 +19,8 @@ tsconfig.tsbuildinfo
 # Prepared upload set, regenerated from products/
 products-upload
 products
+
+# Engine (Python)
+engine/.venv
+__pycache__/
+*.pyc

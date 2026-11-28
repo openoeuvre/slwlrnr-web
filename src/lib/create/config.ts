@@ -3,10 +3,10 @@
  *
  * Ported from slwlrnr-create/web/lib/config.ts. The natural systems
  * themselves are NOT here and must never be: they live only in Python
- * (inference/slwlrnr_blend/systems.py) and are fetched from /systems.
+ * (engine/slwlrnr_blend/systems.py) and are fetched from /systems.
  */
 
-/** The FastAPI inference service. Local on MPS now; a Modal URL in production. */
+/** The Create engine: local on your Mac (MPS) in development, the Modal URL in production. */
 export const INFERENCE_URL = process.env.INFERENCE_URL ?? "http://127.0.0.1:8010";
 
 // --- The open free-tier decision, as one switch ------------------------------
@@ -25,6 +25,25 @@ export const FREE_TIER = {
 
 export const STUDIO = {
   maxImages: 4,
+};
+
+/**
+ * Rate limits for every tier — GPU time is the one cost that scales with
+ * abuse. "Running" means started in the last RUNNING_WINDOW_MIN minutes and
+ * not finished. Free is also bound by FREE_TIER.dailyCap.
+ */
+export const RATE_LIMITS = {
+  concurrent: { free: 1, premium: 2 },
+  perHour: { free: 10, premium: 40 },
+  runningWindowMin: 10,
+};
+
+/** Uploads are shrunk in the browser to this long edge before sending. */
+export const UPLOAD = {
+  maxPx: 1536,
+  jpegQuality: 0.9,
+  maxBytesPerImage: 4 * 1024 * 1024, // server backstop; Vercel caps bodies at ~4.5 MB total
+  maxBytesTotal: 4.2 * 1024 * 1024,
 };
 
 export const SOURCES = { min: 2, max: 3 };

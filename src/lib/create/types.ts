@@ -1,4 +1,4 @@
-/** Shapes returned by the inference service (inference/server.py). */
+/** Shapes returned by the inference service (engine/service.py). */
 
 export type SystemInfo = {
   key: string;
@@ -14,7 +14,7 @@ export type SystemsResponse = {
 };
 
 export type BlendResponse = {
-  images: string[]; // data URIs
+  images: string[]; // JPEG data URIs
   system: string;
   seed: number;
   lowres: boolean;

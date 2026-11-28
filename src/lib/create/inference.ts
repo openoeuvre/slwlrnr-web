@@ -3,6 +3,18 @@ import "server-only";
 import { INFERENCE_URL } from "./config";
 import type { SystemsResponse } from "./types";
 
+/**
+ * Every call to the engine goes through here, so the key is always sent.
+ * INFERENCE_KEY is server-only: it's what stops anyone but this site from
+ * spending GPU time. Locally it can be unset (the local engine then has no key).
+ */
+export function engineFetch(path: string, init: RequestInit & { next?: { revalidate: number } } = {}) {
+  const headers = new Headers(init.headers);
+  const key = process.env.INFERENCE_KEY;
+  if (key) headers.set("authorization", `Bearer ${key}`);
+  return fetch(`${INFERENCE_URL}${path}`, { ...init, headers });
+}
+
 export type EngineStatus =
   | { ok: true; catalogue: SystemsResponse }
   | { ok: false; url: string; reason: string; hint: string };
@@ -14,16 +26,13 @@ export type EngineStatus =
  * On failure, says WHY, because "unreachable" has three different causes
  * with three different fixes:
  *
- *  - refused   nothing is listening. The engine isn't running, or is still
- *              loading — server.py loads the model BEFORE opening the port,
- *              so it refuses connections until "provider ready".
- *  - timeout   something is listening but not answering. Usually a blend is
- *              in progress: /blend runs synchronously and blocks the engine.
- *  - HTTP      it answered with an error.
+ *  - refused   nothing is listening: the local engine isn't running.
+ *  - timeout   listening but slow to answer (e.g. a Modal cold start).
+ *  - HTTP      it answered with an error (401 = wrong key).
  */
 export async function getEngineStatus(): Promise<EngineStatus> {
   try {
-    const r = await fetch(`${INFERENCE_URL}/systems`, {
+    const r = await engineFetch("/systems", {
       next: { revalidate: 300 },
       // Generous: a warm engine answers in milliseconds, but one mid-blend
       // may take several seconds to get back to us.
@@ -35,9 +44,9 @@ export async function getEngineStatus(): Promise<EngineStatus> {
         url: INFERENCE_URL,
         reason: `The engine answered with HTTP ${r.status}.`,
         hint:
-          r.status === 503
-            ? "The model is still loading. Wait for “provider ready” in the engine’s terminal."
-            : "Check the engine’s terminal for an error.",
+          r.status === 401
+            ? "The engine rejected the key. INFERENCE_KEY must match the engine's SLWLRNR_ENGINE_KEY."
+            : "Check the engine’s logs for an error.",
       };
     }
     return { ok: true, catalogue: (await r.json()) as SystemsResponse };
@@ -48,7 +57,7 @@ export async function getEngineStatus(): Promise<EngineStatus> {
         ok: false,
         url: INFERENCE_URL,
         reason: "Nothing is listening there.",
-        hint: "Start the engine — or, if it is starting, wait for “provider ready”. The port only opens once the model has loaded.",
+        hint: "Start the engine: in engine/, run python -m uvicorn server:app --port 8010.",
       };
     }
     if (msg.includes("Timeout") || msg.includes("Abort")) {
@@ -56,7 +65,7 @@ export async function getEngineStatus(): Promise<EngineStatus> {
         ok: false,
         url: INFERENCE_URL,
         reason: "The engine is running but didn’t answer within 10 seconds.",
-        hint: "It is probably mid-blend — the engine handles one request at a time. Reload when the blend finishes.",
+        hint: "If it's on Modal, it may be starting up; reload in a moment.",
       };
     }
     return {
