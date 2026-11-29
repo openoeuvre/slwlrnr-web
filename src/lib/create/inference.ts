@@ -72,7 +72,9 @@ export async function getEngineStatus(): Promise<EngineStatus> {
       ok: false,
       url: INFERENCE_URL,
       reason: `Connection failed (${msg}).`,
-      hint: "Check INFERENCE_URL in .env.local, then restart npm run dev.",
+      hint: msg.includes("SyntaxError")
+        ? "Something answered, but it isn't the engine. INFERENCE_URL should be the API address ending in .modal.run (or http://127.0.0.1:8010 locally)."
+        : "Check INFERENCE_URL (.env.local locally, Vercel's environment variables in production).",
     };
   }
 }
