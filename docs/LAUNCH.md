@@ -78,7 +78,7 @@ These shape the build. Each is a short conversation, not a project.
 
 | | Item | Owner | Gate |
 |---|---|---|---|
-| [~] | Deploy the engine to Modal; set `INFERENCE_URL` + `INFERENCE_KEY` in Vercel. Engine moved to `engine/`; `modal_app.py` built (A10G, scales to zero, bearer key). Steps in `docs/ENGINE.md` | M+C | L |
+| [x] | Engine deployed to Modal (`slwlrnr-engine`, A10G, scales to zero, bearer key) and wired to Vercel; blends verified on slwlrnr-web-beta.vercel.app. Steps in `docs/ENGINE.md` | M+C | L |
 | [x] | Engine no longer blocks itself: local blends run in a worker thread and the port opens before the model loads; on Modal, the web API and GPU are separate | C | L |
 | [x] | Blends are jobs: `/api/create` starts one (202 + id), browser polls `/api/create/jobs/[id]`; owner-checked via `create_jobs` (migration 0004) | C | L |
 | [x] | Upload/response size: sources shrunk in the browser to 1536 px JPEG; results returned as JPEG (q95) | C | L |

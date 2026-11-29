@@ -126,7 +126,10 @@ In `src/lib/create/config.ts`:
 
 - **Create says the engine isn't reachable:** check `INFERENCE_URL`. On Modal,
   `curl …/health` should answer within a few seconds.
-- **"The Create engine isn't configured correctly" / HTTP 401:**
+- **HTTP 401:** the /create page compares key fingerprints and says which
+  side is wrong. Also, the `-dev` address printed by `modal run` is temporary;
+  use the one from `modal deploy`.
+- **"The Create engine isn't configured correctly":**
   `INFERENCE_KEY` in Vercel doesn't match `SLWLRNR_ENGINE_KEY` in the Modal
   secret.
 - **The first blend takes a minute or two:** that's a cold start. The GPU was
