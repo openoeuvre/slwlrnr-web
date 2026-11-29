@@ -142,9 +142,15 @@ def build_app(
         if not hmac.compare_digest(supplied.encode(), key.encode()):
             raise HTTPException(401, "Unauthorized.")
 
+    import hashlib
+
+    # A short one-way fingerprint of the key, so the site and engine can be
+    # compared without either revealing the key itself.
+    fingerprint = hashlib.sha256(key.encode()).hexdigest()[:8] if key else None
+
     @app.get("/health")
     def health():
-        return {"status": "ok", "ready": is_ready(), "backend": backend}
+        return {"status": "ok", "ready": is_ready(), "backend": backend, "key": fingerprint}
 
     @app.get("/systems", dependencies=[Depends(authorized)])
     def systems():

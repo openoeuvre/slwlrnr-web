@@ -1,5 +1,7 @@
 import "server-only";
 
+import { createHash } from "node:crypto";
+
 import { INFERENCE_URL } from "./config";
 import type { SystemsResponse } from "./types";
 
@@ -33,11 +35,15 @@ export type EngineStatus =
 export async function getEngineStatus(): Promise<EngineStatus> {
   try {
     const r = await engineFetch("/systems", {
-      next: { revalidate: 300 },
+      // Not cached: a cached failure would outlive the fix.
+      cache: "no-store",
       // Generous: a warm engine answers in milliseconds, but one mid-blend
       // may take several seconds to get back to us.
       signal: AbortSignal.timeout(10_000),
     });
+    if (r.status === 401) {
+      return { ok: false, url: INFERENCE_URL, reason: "The engine rejected the key (HTTP 401).", hint: await keyHint() };
+    }
     if (!r.ok) {
       return {
         ok: false,
@@ -83,4 +89,23 @@ export async function getEngineStatus(): Promise<EngineStatus> {
 export async function getSystems(): Promise<SystemsResponse | null> {
   const s = await getEngineStatus();
   return s.ok ? s.catalogue : null;
+}
+
+/** Compare the site's key with the engine's by fingerprint (never the key). */
+async function keyHint(): Promise<string> {
+  const key = process.env.INFERENCE_KEY ?? "";
+  if (!key) return "This site has no INFERENCE_KEY set. Add it to the environment variables and redeploy.";
+  const mine = createHash("sha256").update(key).digest("hex").slice(0, 8);
+  let theirs: string | null = null;
+  try {
+    const h = await fetch(`${INFERENCE_URL}/health`, { cache: "no-store", signal: AbortSignal.timeout(10_000) });
+    theirs = ((await h.json()) as { key?: string | null }).key ?? null;
+  } catch {
+    /* fall through */
+  }
+  const spaces = key !== key.trim() ? " The site's key has spaces at the start or end — remove them." : "";
+  if (!theirs) {
+    return `Site key fingerprint ${mine} (${key.length} characters). The engine didn't report one — redeploy it with modal deploy.${spaces}`;
+  }
+  return `Keys differ: the site's fingerprint is ${mine} (${key.length} characters), the engine's is ${theirs}. Set INFERENCE_KEY to the exact value in the slwlrnr-engine Modal secret.${spaces}`;
 }
