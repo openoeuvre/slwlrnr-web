@@ -107,5 +107,8 @@ async function keyHint(): Promise<string> {
   if (!theirs) {
     return `Site key fingerprint ${mine} (${key.length} characters). The engine didn't report one — redeploy it with modal deploy.${spaces}`;
   }
+  if (theirs === mine) {
+    return `The fingerprints match (${mine}), so the key is right. The site may be talking to an older engine deployment; run modal deploy again.`;
+  }
   return `Keys differ: the site's fingerprint is ${mine} (${key.length} characters), the engine's is ${theirs}. Set INFERENCE_KEY to the exact value in the slwlrnr-engine Modal secret.${spaces}`;
 }
