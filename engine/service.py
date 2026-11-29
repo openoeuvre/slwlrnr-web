@@ -44,15 +44,20 @@ PollResult = tuple[str, Optional[object]]
 
 # ---------------------------------------------------------------- the work
 
-def run_blend(provider, payload: dict) -> dict:
+def run_blend(provider, payload: dict, moderator=None) -> dict:
     """Run one blend. Called on the GPU (Modal) or in the local worker thread.
 
     Returns a JSON-safe dict. Bad input comes back as {"error": "..."} rather
     than raising, so it reaches the user as a message instead of a crash.
+
+    With a moderator, uploads are checked before any GPU time is spent on the
+    blend, and results are checked before they're returned. A blocked result
+    is discarded, never sent.
     """
     from PIL import Image
 
     from slwlrnr_blend import BlendRequest, SourceImage, Tier
+    from slwlrnr_blend.moderation import message
 
     sources = []
     for i, data in enumerate(payload.get("images", [])):
@@ -61,7 +66,12 @@ def run_blend(provider, payload: dict) -> dict:
             img.load()
         except Exception:  # noqa: BLE001
             return {"error": f"Image {i + 1} couldn't be read. Try a JPEG or PNG."}
-        sources.append(SourceImage(_fit(img.convert("RGB"), MAX_SOURCE_PX)))
+        img = _fit(img.convert("RGB"), MAX_SOURCE_PX)
+        if moderator is not None:
+            v = moderator.check(img, "upload")
+            if v.blocked:
+                return {"error": message("upload", v.rule), "blocked": v.rule}
+        sources.append(SourceImage(img))
 
     req = BlendRequest(
         sources=sources,
@@ -77,6 +87,12 @@ def run_blend(provider, payload: dict) -> dict:
         result = provider.blend(req)
     except ValueError as e:
         return {"error": str(e)}
+
+    if moderator is not None:
+        for im in result.images:
+            v = moderator.check(im, "result")
+            if v.blocked:
+                return {"error": message("result", v.rule), "blocked": v.rule}
 
     lowres = bool(payload.get("lowres", True))
     images = [_fit(im, LOWRES_PX) if lowres else im for im in result.images]

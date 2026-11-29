@@ -37,6 +37,12 @@ Prefer adding optional fields over changing existing ones.
   the `tier` field only because the bearer key proves the site sent it.
 - **`service.py` must not import torch or FastAPI at module level.** The Modal
   GPU image has no FastAPI, and the web image has no torch.
+- **Content rules** live in `slwlrnr_blend/moderation.py`: no nudity
+  (uploads + results), no photographs of people (uploads). Decided with
+  Michael; don't loosen them without asking.
+- **No retention.** Images never go into Modal function arguments or return
+  values (kept 7 days). They go through the `slwlrnr-jobs` Dict and are
+  deleted on pickup or collection. Keep it that way.
 - **Library versions** are pinned in `modal_app.py`. Keep `requirements.txt`
   (local) in step.
 

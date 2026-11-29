@@ -61,7 +61,8 @@ All commands run from `engine/` with the venv active.
    modal secret create slwlrnr-engine SLWLRNR_ENGINE_KEY=<the key>
    ```
 
-3. **Download the model weights into Modal** (~7 GB, about 5–10 minutes, once):
+3. **Download the model weights into Modal** (~8 GB, about 5–10 minutes, once;
+   re-run whenever a new model is added, e.g. the content check):
    ```bash
    modal run modal_app.py::download_weights
    ```
@@ -109,6 +110,40 @@ SLWLRNR_MODAL_APP=slwlrnr-engine-dev modal deploy modal_app.py
 | `SLWLRNR_MAX_GPUS` | `2` | Most GPUs at once; extra jobs wait their turn. A cost cap |
 | `SLWLRNR_SCALEDOWN` | `300` | Idle seconds before a GPU shuts down. `0`-ish = cheapest, longer = fewer cold starts |
 | `SLWLRNR_MODAL_APP` | `slwlrnr-engine` | App name |
+
+## Content rules and data retention
+
+**Rules** (`engine/slwlrnr_blend/moderation.py`), decided with Michael:
+
+- No nudity or sexual content in uploads or results. This is strict and
+  includes artistic nudes.
+- No photographs of people in uploads. Paintings and drawings of figures are
+  allowed.
+
+These run on one CLIP model on the GPU: uploads are checked before the blend,
+results before they're returned. A blocked image gets a plain message and
+nothing is kept. A blocked free blend doesn't count against the daily
+allowance.
+
+The thresholds are first estimates. To tune them, run the local engine with
+`SLWLRNR_MODERATION_DEBUG=1`, which prints each image's scores, and adjust
+`SLWLRNR_NUDITY_THRESHOLD` (default 0.30) and `SLWLRNR_PERSON_THRESHOLD`
+(0.45). Images are never logged.
+
+**Retention:**
+
+- *Site and Supabase:* uploads and results are never stored. They pass
+  through memory only. `create_jobs` records who ran what, never the images.
+- *Local engine:* memory only; a job is dropped once its result is collected.
+- *Modal:* images never travel as function arguments or results, which Modal
+  retains for up to 7 days. They go through the `slwlrnr-jobs` Dict. The
+  upload is deleted when the GPU picks it up, the result when the site
+  collects it, and `sweep` (every 15 minutes) deletes anything over an hour
+  old.
+
+Not yet in place: matching against databases of known abuse imagery
+(PhotoDNA / Thorn Safer). Revisit before adding anything public or stored,
+such as saved blends or sharing.
 
 ## Limits enforced by the site
 

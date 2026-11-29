@@ -11,8 +11,8 @@ shows `"ready": false` until it's loaded, and jobs submitted before then just
 wait their turn.
 
 Blends run one at a time in a worker thread, so /systems and /health keep
-answering while a blend is in progress (previously one blend froze the whole
-server).
+answering while a blend is in progress. Jobs live only in memory and are
+dropped as soon as their result is collected.
 """
 from __future__ import annotations
 
@@ -27,16 +27,19 @@ os.environ.setdefault("SLWLRNR_DEVICE", "mps")
 from service import build_app, run_blend  # noqa: E402
 
 _provider = None
+_moderator = None
 _ready = threading.Event()
 _load_error: list[str] = []
 
 
 def _load() -> None:
-    global _provider
+    global _provider, _moderator
     try:
         from slwlrnr_blend import MODEL, LocalDiffusersProvider
+        from slwlrnr_blend.moderation import Moderator
 
         print(f"[engine] loading pipeline on device={MODEL.device} …")
+        _moderator = Moderator(MODEL.device)
         _provider = LocalDiffusersProvider()
         print("[engine] provider ready")
     except Exception as e:  # noqa: BLE001
@@ -58,7 +61,7 @@ def _work(payload: dict) -> dict:
     _ready.wait()
     if _provider is None:
         raise RuntimeError(f"Engine failed to load: {_load_error[0] if _load_error else 'unknown'}")
-    return run_blend(_provider, payload)
+    return run_blend(_provider, payload, _moderator)
 
 
 def submit(payload: dict) -> str:
@@ -76,6 +79,7 @@ def poll(job_id: str):
         return ("expired", None)
     if not f.done():
         return ("pending", None)
+    _jobs.pop(job_id, None)  # collected once, then gone — nothing is kept
     exc = f.exception()
     if exc is not None:
         print(f"[engine] job {job_id} failed: {exc}")

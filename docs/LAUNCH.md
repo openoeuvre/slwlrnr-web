@@ -84,7 +84,10 @@ These shape the build. Each is a short conversation, not a project.
 | [x] | Upload/response size: sources shrunk in the browser to 1536 px JPEG; results returned as JPEG (q95) | C | L |
 | [x] | Per-user free-tier daily cap — counted in Supabase, enforced in `/api/create` and in the database | C | L |
 | [x] | Rate limits, every tier: free 1 running / 10 per hour (+ 5/day), Studio 2 running / 40 per hour. Free blend counted atomically at start, refunded on failure | C | L |
-| [ ] | Content safety: an upload/output filter. Users supply arbitrary images; you are hosting and processing them ⚖ | M+C | L |
+| [~] | Content rules (decided): no nudity (uploads + results, strict), no photographs of people (uploads); figurative paintings/drawings allowed. One CLIP check on the GPU — built, thresholds to tune on real images | M+C | L |
+| [x] | Upload retention: nothing stored by the site; on Modal, uploads deleted at pickup, results at collection, sweep after 1 h (`docs/ENGINE.md`) | C | L |
+| [ ] | Known-image hash matching (PhotoDNA / Thorn Safer) — before any public sharing or stored blends ⚖ | M | S |
+| [ ] | Acceptable-use terms: the two rules + a report address; NCMEC reporting duty — lawyer to confirm ⚖ | M+C | L |
 | [~] | Cost guardrail: at most 2 GPUs at once (`SLWLRNR_MAX_GPUS`) — done. Modal budget / spend alert in the dashboard — Michael | M | L |
 | [ ] | Saved blends: `blends` table + storage bucket | C | S |
 | [ ] | Upscaler for Studio print-resolution downloads (`upscale.py` is a stub) — the Studio paywall copy currently mentions it as "to follow" | C | S |

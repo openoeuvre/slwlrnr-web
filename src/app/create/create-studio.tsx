@@ -248,6 +248,10 @@ export function CreateStudio({
             />
           </div>
           {ready === 1 && <p className="mt-2 text-xs text-muted">Add at least one more.</p>}
+          <p className="mt-3 text-xs leading-relaxed text-faint">
+            No photographs of people and no nudity. Paintings and drawings of figures are
+            welcome. Your images are used for this blend only and deleted straight after.
+          </p>
         </section>
 
         <section className="mt-12">
