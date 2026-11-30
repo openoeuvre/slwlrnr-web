@@ -15,10 +15,9 @@ They render highlighted on the pages.
       (saved to Supabase → `inquiries`). Postal address for legal notices:
       777 Alameda Street, Los Angeles, CA 90021
 - [x] Courts: Los Angeles County
-- [ ] **DMCA designated agent:** registered at copyright.gov. The law requires
-      the agent's name, address, **phone and email** to appear on the site
-      exactly as registered. Enter them in `dmcaAgent`. A copyright-only
-      address is fine.
+- [x] **DMCA designated agent:** registered at copyright.gov; name, address,
+      phone and email shown in Terms §09, as the law requires. Keep them in
+      step with the registration (renew every 3 years).
 - [ ] Link to a Shipping & Returns policy (the page doesn't exist yet)
 
 ## 2. Decisions taken by default (confirm or change)

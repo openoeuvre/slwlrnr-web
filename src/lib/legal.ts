@@ -21,10 +21,10 @@ export const LEGAL = {
   // The DMCA requires the designated agent's name, postal address, phone
   // AND email to be shown publicly, exactly as registered at copyright.gov.
   dmcaAgent: {
-    name: "[Agent name, as registered]",
-    address: "777 Alameda Street, Los Angeles, CA 90021", // confirm it matches the registration
-    phone: "[Agent phone, as registered]",
-    email: "[Agent email, as registered]",
+    name: "Michael Shields",
+    address: "777 Alameda Street, Los Angeles, CA 90021",
+    phone: "212-729-4334",
+    email: "michael@mykle.xyz",
   },
 
   minimumAge: 18,
