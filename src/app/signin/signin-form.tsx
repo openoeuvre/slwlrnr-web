@@ -1,5 +1,7 @@
 "use client";
 
+import Link from "next/link";
+
 import { useState } from "react";
 import { Button, Note } from "@/components/ui";
 import { createClient } from "@/lib/supabase/browser";
@@ -101,6 +103,13 @@ export function SignInForm({
           No password. We email you a link that signs you in.
         </p>
       </form>
+
+      <p className="mt-8 text-xs leading-relaxed text-faint">
+        By continuing, you agree to the{" "}
+        <Link href="/terms" className="underline underline-offset-4 hover:text-ink">Terms</Link> and{" "}
+        <Link href="/privacy" className="underline underline-offset-4 hover:text-ink">Privacy Policy</Link>,
+        and confirm you are 18 or over.
+      </p>
 
       {error && (
         <div className="mt-8">

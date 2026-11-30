@@ -87,7 +87,7 @@ These shape the build. Each is a short conversation, not a project.
 | [x] | Content rules (decided): no nudity (uploads + results, strict), no photographs of people (uploads); figurative paintings/drawings allowed. One CLIP check on the GPU — built and checked locally on test images; watch the `[moderation]` log lines for misfires | M+C | L |
 | [x] | Upload retention: nothing stored by the site; on Modal, uploads deleted at pickup, results at collection, sweep after 1 h (`docs/ENGINE.md`) | C | L |
 | [ ] | Known-image hash matching (PhotoDNA / Thorn Safer) — before any public sharing or stored blends ⚖ | M | S |
-| [ ] | Acceptable-use terms: the two rules + a report address; NCMEC reporting duty — lawyer to confirm ⚖ | M+C | L |
+| [~] | Acceptable use: `/guidelines` drafted (two rules, reporting, NCMEC); lawyer to confirm ⚖ | M+C | L |
 | [~] | Cost guardrail: at most 2 GPUs at once (`SLWLRNR_MAX_GPUS`) — done. Modal budget / spend alert in the dashboard — Michael | M | L |
 | [ ] | Saved blends: `blends` table + storage bucket | C | S |
 | [ ] | Upscaler for Studio print-resolution downloads (`upscale.py` is a stub) — the Studio paywall copy currently mentions it as "to follow" | C | S |
@@ -104,16 +104,16 @@ These shape the build. Each is a short conversation, not a project.
 
 | | Item | Owner | Gate |
 |---|---|---|---|
-| [ ] | **Terms of Service** — accounts, subscriptions, auto-renewal and cancellation, acceptable use, user uploads, ownership of Create outputs, termination | M+C ⚖ | L |
-| [ ] | **Model licence pass-through.** Create runs on SDXL, licensed CreativeML Open RAIL++-M: commercial use is allowed, but the licence's use-based restrictions must be carried into your own terms. Read the primary licence text, not summaries | M+C ⚖ | L |
-| [ ] | **Ownership of outputs:** say plainly what rights users have in their blends (and note that purely machine-generated images may have limited copyright protection) | M ⚖ | L |
-| [ ] | **User uploads:** users warrant they have rights to what they upload; you get only the licence needed to process it | M+C ⚖ | L |
-| [ ] | **Privacy Policy** — what's collected (account, uploads, payment via Stripe/Shopify, analytics), retention, deletion, processors (Supabase, Stripe, Shopify, Modal, Vercel) | M+C ⚖ | L |
-| [ ] | Auto-renewal disclosure at the point of subscribing — several US states require clear terms and easy online cancellation | C ⚖ | L |
+| [~] | **Terms of Service** drafted at `/terms` — awaiting placeholders + lawyer review (`docs/LEGAL.md`) | M+C ⚖ | L |
+| [~] | **Model licence pass-through:** summarised in Terms §06 + linked; lawyer to confirm it satisfies the licence | M+C ⚖ | L |
+| [~] | **Ownership of outputs:** member owns (Terms §06), with the machine-generated copyright caveat; lawyer to confirm | M ⚖ | L |
+| [x] | **User uploads:** users warrant rights; processing-only licence; deleted after use (Terms §06, Privacy §05) | M+C ⚖ | L |
+| [~] | **Privacy Policy** drafted at `/privacy` — awaiting placeholders + lawyer review | M+C ⚖ | L |
+| [x] | Auto-renewal disclosure on the subscribe button + Stripe Checkout; online cancellation via portal. Turn on Stripe receipts/trial reminders (`docs/LEGAL.md` §4) | C ⚖ | L |
 | [ ] | Cookie notice — needed if you add analytics/ad cookies or market to EU/UK visitors; essential-only cookies (session, cart) generally don't require consent | M+C ⚖ | L |
 | [ ] | DMCA designated agent registered with the US Copyright Office (protects you when users upload infringing images) | M ⚖ | L |
-| [ ] | Age policy — under-13s excluded (COPPA); consider 16+/18+ given the Broad series nudes | M ⚖ | L |
-| [ ] | Refund policy — subscriptions (none / prorated?) and prints | M | L |
+| [~] | Age policy: 18+ (default — confirm). Stated in Terms, Privacy and at sign-in | M ⚖ | L |
+| [~] | Refund policy: subscriptions none, access to period end (default — confirm). Prints: Shipping & Returns page still to write | M | L |
 | [ ] | Business entity, sales-tax registrations as thresholds are crossed | M ⚖ | L |
 | [ ] | Learn card rights ledger kept on file (`slwlrnr-cards/resolved_launch25.csv`) | — | ✓ |
 
@@ -121,7 +121,7 @@ These shape the build. Each is a short conversation, not a project.
 
 | | Item | Owner | Gate |
 |---|---|---|---|
-| [ ] | **Footer links that go nowhere:** About, Shipping & returns, Contact all point to `/` | C | L |
+| [~] | Footer: Terms, Privacy, Guidelines linked; About, Shipping & returns, Contact still point to `/` | C | L |
 | [ ] | Pages: About, Contact, FAQ, Shipping & Returns, Terms, Privacy | M+C | L |
 | [ ] | Paint Systems + Zones series descriptions (still Claude's drafts) | M | L |
 | [ ] | Home page gallery copy says every work is made with natural-systems transformations — not true of the painting catalogue | M+C | L |

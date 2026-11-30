@@ -76,6 +76,12 @@ export async function POST(request: Request) {
           : {}),
       },
       allow_promotion_codes: true,
+      // Automatic-renewal disclosure at the point of purchase (California ARL).
+      custom_text: {
+        submit: {
+          message: `${trial ? `Free for ${TRIAL_DAYS} days, then ` : ""}$${plan.amount}/month plus any applicable tax, renewing automatically until you cancel. Cancel anytime in your SLWLRNR account (Account → Manage billing)${trial ? "; cancel before the trial ends and you won't be charged" : ""}. By subscribing you agree to the Terms of Service at slwlrnr.art/terms.`,
+        },
+      },
       // Tax: Stripe is in threshold-monitoring mode, so automatic_tax stays
       // off. Turn it on here (automatic_tax: { enabled: true }) once a tax
       // registration exists — see docs/STRIPE.md.

@@ -20,16 +20,18 @@ const COLUMNS = [
   {
     heading: "Create",
     links: [
-      { href: "/create", label: "Blending tool" },
-      { href: "/create", label: "Systems" },
+      { href: "/create", label: "Create" },
+      { href: "/guidelines", label: "Guidelines" },
     ],
   },
   {
-    heading: "Studio",
+    heading: "SLWLRNR",
     links: [
       { href: "/", label: "About" },
       { href: "/", label: "Shipping & returns" },
       { href: "/", label: "Contact" },
+      { href: "/terms", label: "Terms" },
+      { href: "/privacy", label: "Privacy" },
     ],
   },
 ];
@@ -69,7 +71,7 @@ export function SiteFooter() {
             className="h-8 w-auto sm:h-10"
           />
           <p className="text-xs text-faint">
-            Computational collage. Made slowly.
+            Computational collage. Made slowly. © {new Date().getFullYear()} MYKLE LLC
           </p>
         </div>
       </Container>

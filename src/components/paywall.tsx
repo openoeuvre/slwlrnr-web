@@ -67,7 +67,7 @@ export function Paywall({
 
   const terms = isMember
     ? "Plan changes happen in billing — you'll keep what you've paid for."
-    : `${TRIAL_DAYS} days free, then $${pricing.amount}/month. Cancel anytime before the trial ends and you won't be charged.`;
+    : `${TRIAL_DAYS} days free, then $${pricing.amount}/month, renewing automatically until you cancel. Cancel anytime in Account → Manage billing; cancel before the trial ends and you won't be charged. See the Terms.`;
 
   const bundleLink = (
     <button
