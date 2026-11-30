@@ -29,7 +29,7 @@ const COLUMNS = [
     links: [
       { href: "/", label: "About" },
       { href: "/", label: "Shipping & returns" },
-      { href: "/", label: "Contact" },
+      { href: "/inquire", label: "Inquire" },
       { href: "/terms", label: "Terms" },
       { href: "/privacy", label: "Privacy" },
     ],

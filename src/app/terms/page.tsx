@@ -1,5 +1,5 @@
 import type { Metadata } from "next";
-import { A, Fill, LegalPage, Mail, Section } from "@/components/legal";
+import { A, Fill, Inquire, LegalPage, Mail, Section } from "@/components/legal";
 import { PLANS, TRIAL_DAYS } from "@/lib/billing/plans";
 import { FREE_TIER } from "@/lib/create/config";
 import { LEGAL } from "@/lib/legal";
@@ -64,8 +64,8 @@ export default function TermsPage() {
         </p>
         <p>
           <strong>Refunds.</strong> Payments are non-refundable and we don’t refund partial months,
-          except where the law requires it. If something has gone wrong, write to us
-          at <Mail to={LEGAL.contactEmail} /> and we’ll look at it.
+          except where the law requires it. If something has gone wrong, tell us
+          through <Inquire topic="support" /> and we’ll look at it.
         </p>
         <p>
           <strong>Changes and payments.</strong> You can switch plans in billing; the change and any
@@ -161,8 +161,8 @@ export default function TermsPage() {
       <Section n="09" title="Copyright complaints">
         <p>
           If you believe something on SLWLRNR infringes your copyright, send a notice to our
-          designated agent: <Fill>{LEGAL.dmcaAgent.name}</Fill>, <Mail to={LEGAL.dmcaAgent.email} />,{" "}
-          <Fill>{LEGAL.dmcaAgent.address}</Fill>. Include:
+          designated agent: <Fill>{LEGAL.dmcaAgent.name}</Fill>, <Fill>{LEGAL.dmcaAgent.address}</Fill>,
+          phone <Fill>{LEGAL.dmcaAgent.phone}</Fill>, email <Mail to={LEGAL.dmcaAgent.email} />. Include:
         </p>
         <ul>
           <li>your signature (typed is fine) and contact details;</li>
@@ -211,7 +211,7 @@ export default function TermsPage() {
       <Section n="13" title="Law and disputes">
         <p>
           These terms are governed by the laws of the State of {LEGAL.state}. Please contact us
-          first; most things can be sorted out by email. Disputes that can’t be resolved go to
+          first, through <Inquire topic="dispute" />. Most things can be sorted out that way. Disputes that can’t be resolved go to
           the state or federal courts in <Fill>{LEGAL.venueCounty}</Fill>, {LEGAL.state}, or to
           small-claims court where eligible.
         </p>
@@ -229,8 +229,8 @@ export default function TermsPage() {
           before it takes effect. Continuing to use SLWLRNR after that means you accept it.
         </p>
         <p>
-          Questions: <Mail to={LEGAL.contactEmail} />. Legal notices: {LEGAL.entity},{" "}
-          <Fill>{LEGAL.postalAddress}</Fill>.
+          Questions: <Inquire topic="general" />. Legal notices: <Inquire topic="dispute" />,
+          or by post to {LEGAL.entity}, {LEGAL.postalAddress}.
         </p>
       </Section>
     </LegalPage>

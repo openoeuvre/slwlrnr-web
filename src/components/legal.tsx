@@ -2,6 +2,7 @@ import Link from "next/link";
 import type { ReactNode } from "react";
 import { Container } from "@/components/container";
 import { PageHeader } from "@/components/ui";
+import type { InquireTopic } from "@/lib/inquire";
 import { LEGAL, isPlaceholder } from "@/lib/legal";
 
 /** Shared layout for /terms, /privacy and /guidelines. */
@@ -35,6 +36,7 @@ export function LegalPage({
             <LegalLink href="/terms">Terms of Service</LegalLink>
             <LegalLink href="/privacy">Privacy Policy</LegalLink>
             <LegalLink href="/guidelines">Create guidelines</LegalLink>
+            <LegalLink href="/inquire">Inquire</LegalLink>
           </nav>
         </aside>
         <article className="legal measure lg:col-span-8 lg:col-start-5">{children}</article>
@@ -72,13 +74,22 @@ export function Fill({ children }: { children: string }) {
   return <mark className="bg-wash px-1 text-ink underline decoration-dotted underline-offset-4">{children}</mark>;
 }
 
-/** A mailto link that still shows placeholders clearly. */
+/** A mailto link that still shows placeholders clearly (DMCA agent only). */
 export function Mail({ to }: { to: string }) {
   if (isPlaceholder(to)) return <Fill>{to}</Fill>;
   return (
     <a href={`mailto:${to}`} className="text-ink underline underline-offset-4">
       {to}
     </a>
+  );
+}
+
+/** Link to the Inquire form, preset to a topic. */
+export function Inquire({ topic, children = "the Inquire form" }: { topic: InquireTopic; children?: ReactNode }) {
+  return (
+    <Link href={`/inquire?topic=${topic}`} className="text-ink underline underline-offset-4">
+      {children}
+    </Link>
   );
 }
 

@@ -111,7 +111,7 @@ These shape the build. Each is a short conversation, not a project.
 | [~] | **Privacy Policy** drafted at `/privacy` — awaiting placeholders + lawyer review | M+C ⚖ | L |
 | [x] | Auto-renewal disclosure on the subscribe button + Stripe Checkout; online cancellation via portal. Turn on Stripe receipts/trial reminders (`docs/LEGAL.md` §4) | C ⚖ | L |
 | [ ] | Cookie notice — needed if you add analytics/ad cookies or market to EU/UK visitors; essential-only cookies (session, cart) generally don't require consent | M+C ⚖ | L |
-| [ ] | DMCA designated agent registered with the US Copyright Office (protects you when users upload infringing images) | M ⚖ | L |
+| [~] | DMCA designated agent registered with the US Copyright Office — done; agent name/phone/email still to add to `src/lib/legal.ts` | M ⚖ | L |
 | [~] | Age policy: 18+ (default — confirm). Stated in Terms, Privacy and at sign-in | M ⚖ | L |
 | [~] | Refund policy: subscriptions none, access to period end (default — confirm). Prints: Shipping & Returns page still to write | M | L |
 | [ ] | Business entity, sales-tax registrations as thresholds are crossed | M ⚖ | L |
@@ -121,7 +121,10 @@ These shape the build. Each is a short conversation, not a project.
 
 | | Item | Owner | Gate |
 |---|---|---|---|
-| [~] | Footer: Terms, Privacy, Guidelines linked; About, Shipping & returns, Contact still point to `/` | C | L |
+| [~] | Footer: Terms, Privacy, Guidelines, Inquire linked; About and Shipping & returns still point to `/` | C | L |
+| [x] | Inquire form (`/inquire`) replaces a public email: topics incl. disputes + privacy requests; saved to Supabase `inquiries` (migration 0005); honeypot + rate limit | C | L |
+| [ ] | Email notification for new Inquire messages (with transactional email) | C | L |
+| [ ] | **Reminder for Michael, with explicit steps:** Stripe public details (Terms/Privacy URLs) + receipt & trial-reminder emails; Google consent screen URLs; Shopify policies — `docs/LEGAL.md` §4 | M | L |
 | [ ] | Pages: About, Contact, FAQ, Shipping & Returns, Terms, Privacy | M+C | L |
 | [ ] | Paint Systems + Zones series descriptions (still Claude's drafts) | M | L |
 | [ ] | Home page gallery copy says every work is made with natural-systems transformations — not true of the painting catalogue | M+C | L |

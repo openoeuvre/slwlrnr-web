@@ -11,19 +11,20 @@ export const LEGAL = {
   entity: "MYKLE LLC",
   entityDescription: "a California limited liability company",
   state: "California",
-  venueCounty: "[County]", // courts for disputes, e.g. "Los Angeles County"
-  effectiveDate: "[Effective date]",
+  venueCounty: "Los Angeles County",
+  effectiveDate: "November 29, 2026",
 
-  contactEmail: "[hello@slwlrnr.art]",
-  privacyEmail: "[privacy@slwlrnr.art]",
-  reportEmail: "[report@slwlrnr.art]", // content reports
-  postalAddress: "[Postal address for legal notices]",
+  // No public email: general contact, disputes, privacy requests and reports
+  // all go through the Inquire form (/inquire?topic=…).
+  postalAddress: "777 Alameda Street, Los Angeles, CA 90021",
 
+  // The DMCA requires the designated agent's name, postal address, phone
+  // AND email to be shown publicly, exactly as registered at copyright.gov.
   dmcaAgent: {
-    name: "[Designated agent name]",
-    email: "[copyright@slwlrnr.art]",
-    address: "[Agent postal address]",
-    // Register at https://www.copyright.gov/dmca-directory/ ($6, renew every 3 years).
+    name: "[Agent name, as registered]",
+    address: "777 Alameda Street, Los Angeles, CA 90021", // confirm it matches the registration
+    phone: "[Agent phone, as registered]",
+    email: "[Agent email, as registered]",
   },
 
   minimumAge: 18,

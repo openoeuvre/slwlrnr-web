@@ -1,5 +1,5 @@
 import type { Metadata } from "next";
-import { A, LegalPage, Mail, Section } from "@/components/legal";
+import { A, Inquire, LegalPage, Section } from "@/components/legal";
 import { LEGAL } from "@/lib/legal";
 
 export const metadata: Metadata = { title: "Create guidelines" };
@@ -47,7 +47,7 @@ export default function GuidelinesPage() {
         </p>
         <p>
           The checks are automated and occasionally wrong, in either direction. If you think an
-          image was refused by mistake, tell us at <Mail to={LEGAL.contactEmail} />. We can’t
+          image was refused by mistake, tell us through <Inquire topic="report" />. We can’t
           see the image, since we don’t keep it, but your report helps us tune the checks.
         </p>
       </Section>
@@ -62,8 +62,8 @@ export default function GuidelinesPage() {
 
       <Section n="05" title="Report something">
         <p>
-          To report a concern about Create, or anything else on SLWLRNR, write
-          to <Mail to={LEGAL.reportEmail} />. Copyright complaints go to our designated agent;
+          To report a concern about Create, or anything else on SLWLRNR,
+          use <Inquire topic="report" />. Copyright complaints go to our designated agent;
           see section 09 of the <A href="/terms">Terms</A>.
         </p>
       </Section>

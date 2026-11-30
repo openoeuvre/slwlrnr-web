@@ -1,5 +1,5 @@
 import type { Metadata } from "next";
-import { A, LegalPage, Mail, Section } from "@/components/legal";
+import { A, Inquire, LegalPage, Section } from "@/components/legal";
 import { LEGAL } from "@/lib/legal";
 
 export const metadata: Metadata = { title: "Privacy Policy" };
@@ -14,7 +14,8 @@ export default function PrivacyPage() {
       <Section n="01" title="Who we are">
         <p>
           SLWLRNR is run by {LEGAL.entity}, {LEGAL.entityDescription}. We decide how your
-          information is used. Write to us at <Mail to={LEGAL.privacyEmail} />.
+          information is used. Reach us through <Inquire topic="privacy" />, or by post
+          at {LEGAL.postalAddress}.
         </p>
       </Section>
 
@@ -44,7 +45,7 @@ export default function PrivacyPage() {
             cart, and standard server logs (such as IP address and browser type) kept by our
             hosting providers for security and troubleshooting.
           </li>
-          <li><strong>Messages</strong> you send us.</li>
+          <li><strong>Messages</strong> you send us through the Inquire form: your name, email and message, kept so we can reply and follow up.</li>
         </ul>
       </Section>
 
@@ -108,14 +109,14 @@ export default function PrivacyPage() {
       <Section n="07" title="Your choices and rights">
         <ul>
           <li><strong>Delete:</strong> use Delete account on your Account page, or ask us.</li>
-          <li><strong>See or correct:</strong> ask us for a copy of what we hold about you, or to correct it.</li>
+          <li><strong>See or correct:</strong> ask us, through <Inquire topic="privacy" />, for a copy of what we hold about you, or to correct it.</li>
           <li><strong>Emails:</strong> we send only the emails the service needs. If we ever add a newsletter, it will be opt-in.</li>
         </ul>
         <p>
           Depending on where you live, including California, the EU and the UK, you may have
-          further rights, such as to object to or restrict how we use your information. Write
-          to <Mail to={LEGAL.privacyEmail} /> and we’ll respond within the time the law
-          requires. We won’t treat you differently for using these rights.
+          further rights, such as to object to or restrict how we use your information. Send a
+          request through <Inquire topic="privacy" /> and we’ll respond within the time the
+          law requires. We won’t treat you differently for using these rights.
         </p>
       </Section>
 

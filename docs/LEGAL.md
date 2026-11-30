@@ -9,22 +9,24 @@ pages are live at `/terms`, `/privacy` and `/guidelines`. They show a "Draft
 
 They render highlighted on the pages.
 
-- [ ] Effective date
-- [ ] Contact email, privacy email, report email (e.g. hello@ / privacy@ / report@slwlrnr.art)
-- [ ] Postal address for legal notices
-- [ ] County for the courts that hear disputes
-- [ ] DMCA designated agent: name, email, address. Register at
-      https://www.copyright.gov/dmca-directory/ ($6, renew every 3 years)
+- [x] Effective date: November 29, 2026
+- [x] Contact: **no public email.** General contact, support, disputes and
+      legal notices, privacy requests and reports all go through `/inquire`
+      (saved to Supabase → `inquiries`). Postal address for legal notices:
+      777 Alameda Street, Los Angeles, CA 90021
+- [x] Courts: Los Angeles County
+- [ ] **DMCA designated agent:** registered at copyright.gov. The law requires
+      the agent's name, address, **phone and email** to appear on the site
+      exactly as registered. Enter them in `dmcaAgent`. A copyright-only
+      address is fine.
 - [ ] Link to a Shipping & Returns policy (the page doesn't exist yet)
 
 ## 2. Decisions taken by default (confirm or change)
 
-Michael confirmed the entity: **MYKLE LLC, California**. The pages describe
-it as "a California limited liability company". Michael described it as a
-partnership, so confirm the exact wording (an LLC can be taxed as a
-partnership and still be an LLC).
+Entity confirmed by Michael: **MYKLE LLC, California**, described on the
+pages as "a California limited liability company".
 
-These used the recommended options and weren't explicitly chosen:
+Michael confirmed these defaults:
 
 - **Refunds:** none and no partial months; access to the end of the paid period.
 - **Minimum age:** 18.
@@ -67,7 +69,12 @@ These used the recommended options and weren't explicitly chosen:
       URLs (required for branding verification).
 - [ ] **Shopify:** Settings → Policies: refund, shipping, privacy and terms.
       Make them consistent with these pages, or link to them.
-- [ ] **Email addresses** in §1 must actually exist and be monitored.
+- [ ] **Inquire notifications:** messages are saved to Supabase but don't email
+      anyone yet. Add an email notification when transactional email is set up
+      (see LAUNCH.md). Until then, check Supabase → Table Editor → `inquiries`.
+
+**Michael has asked to be reminded of §4, with step-by-step instructions,
+when we get to these settings.**
 
 ## Where things live
 
