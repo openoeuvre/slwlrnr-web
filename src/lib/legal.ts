@@ -6,7 +6,7 @@
  * pages and set REVIEWED to true (which removes the "draft" notice).
  */
 export const LEGAL = {
-  REVIEWED: false,
+  REVIEWED: true,
 
   entity: "MYKLE LLC",
   entityDescription: "a California limited liability company",

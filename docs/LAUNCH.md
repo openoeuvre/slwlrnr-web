@@ -62,6 +62,8 @@ These shape the build. Each is a short conversation, not a project.
 
 ### Prints — Shopify (already live)
 
+> **On hold (Dec 2026):** Michael is working out details with his fabricator first. **Remind him to pick this up later**, together with the Shipping & Returns page that Terms §04 links to.
+
 | | Item | Owner | Gate |
 |---|---|---|---|
 | [ ] | Shopify Payments activated, payouts configured | M | L |
@@ -104,11 +106,11 @@ These shape the build. Each is a short conversation, not a project.
 
 | | Item | Owner | Gate |
 |---|---|---|---|
-| [~] | **Terms of Service** drafted at `/terms` — awaiting placeholders + lawyer review (`docs/LEGAL.md`) | M+C ⚖ | L |
+| [x] | **Terms of Service** at `/terms` — reviewed (`REVIEWED: true`); only the Shipping & Returns link remains | M+C ⚖ | L |
 | [~] | **Model licence pass-through:** summarised in Terms §06 + linked; lawyer to confirm it satisfies the licence | M+C ⚖ | L |
 | [~] | **Ownership of outputs:** member owns (Terms §06), with the machine-generated copyright caveat; lawyer to confirm | M ⚖ | L |
 | [x] | **User uploads:** users warrant rights; processing-only licence; deleted after use (Terms §06, Privacy §05) | M+C ⚖ | L |
-| [~] | **Privacy Policy** drafted at `/privacy` — awaiting placeholders + lawyer review | M+C ⚖ | L |
+| [x] | **Privacy Policy** at `/privacy` — reviewed | M+C ⚖ | L |
 | [x] | Auto-renewal disclosure on the subscribe button + Stripe Checkout; online cancellation via portal. Turn on Stripe receipts/trial reminders (`docs/LEGAL.md` §4) | C ⚖ | L |
 | [ ] | Cookie notice — needed if you add analytics/ad cookies or market to EU/UK visitors; essential-only cookies (session, cart) generally don't require consent | M+C ⚖ | L |
 | [x] | DMCA designated agent registered with the US Copyright Office and listed in Terms §09. Renew every 3 years | M ⚖ | L |
