@@ -123,7 +123,8 @@ These shape the build. Each is a short conversation, not a project.
 
 | | Item | Owner | Gate |
 |---|---|---|---|
-| [~] | Footer: Terms, Privacy, Guidelines, Inquire linked; About and Shipping & returns still point to `/` | C | L |
+| [~] | Footer: About, Terms, Privacy, Guidelines, Inquire linked; Shipping & returns still points to `/` (on hold with Shopify) | C | L |
+| [x] | About page (`/about`): Michael's text + process figure (two sources → Dendritic Growth) | M+C | L |
 | [x] | Inquire form (`/inquire`) replaces a public email: topics incl. disputes + privacy requests; saved to Supabase `inquiries` (migration 0005); honeypot + rate limit | C | L |
 | [ ] | Email notification for new Inquire messages (with transactional email) | C | L |
 | [ ] | **Reminder for Michael, with explicit steps:** Stripe public details (Terms/Privacy URLs) + receipt & trial-reminder emails; Google consent screen URLs; Shopify policies — `docs/LEGAL.md` §4 | M | L |

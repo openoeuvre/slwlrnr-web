@@ -27,7 +27,7 @@ const COLUMNS = [
   {
     heading: "SLWLRNR",
     links: [
-      { href: "/", label: "About" },
+      { href: "/about", label: "About" },
       { href: "/", label: "Shipping & returns" },
       { href: "/inquire", label: "Inquire" },
       { href: "/terms", label: "Terms" },
