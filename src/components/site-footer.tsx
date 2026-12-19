@@ -21,6 +21,7 @@ const COLUMNS = [
     heading: "Create",
     links: [
       { href: "/create", label: "Create" },
+      { href: "/showcase", label: "Showcase" },
       { href: "/guidelines", label: "Guidelines" },
     ],
   },

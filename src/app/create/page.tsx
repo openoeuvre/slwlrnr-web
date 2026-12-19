@@ -1,3 +1,4 @@
+import Link from "next/link";
 import type { Metadata } from "next";
 import { Container } from "@/components/container";
 import { PageHeader } from "@/components/ui";
@@ -27,6 +28,11 @@ export default async function CreatePage() {
         eyebrow="Create · computational collage"
         title="Blend your sources through a natural system"
         intro="Bring two or three of your own images. The engine reads what each one is made of and fuses them into a new form, shaped by a process borrowed from nature — reaction–diffusion, mineral banding, mycelial growth. It does not average your images; it negotiates between them."
+        aside={
+          <Link href="/showcase" className="label link-underline text-ink">
+            See the showcase →
+          </Link>
+        }
       />
 
       <CreateStudio
