@@ -71,7 +71,7 @@ export function SiteFooter() {
             className="h-8 w-auto sm:h-10"
           />
           <p className="text-xs text-faint">
-            Computational collage. Made slowly. © {new Date().getFullYear()} MYKLE LLC
+            Computational collage. © {new Date().getFullYear()} MYKLE LLC
           </p>
         </div>
       </Container>
