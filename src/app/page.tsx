@@ -48,7 +48,7 @@ export default async function HomePage() {
         <div className="lg:col-span-8">
           <p className="label text-faint">SLWLRNR — Computational collage</p>
           <h1 className="display mt-7 text-[2.75rem] sm:text-[4.25rem] lg:text-[5.25rem]">
-            Between intention<br className="hidden sm:block" /> and uncertainty.
+            Natural patterns,<br className="hidden sm:block" /> propagated in code.
           </h1>
         </div>
         <div className="lg:col-span-4 lg:pt-24">
