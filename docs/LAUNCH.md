@@ -91,7 +91,9 @@ These shape the build. Each is a short conversation, not a project.
 | [ ] | Known-image hash matching (PhotoDNA / Thorn Safer) — before any public sharing or stored blends ⚖ | M | S |
 | [~] | Acceptable use: `/guidelines` drafted (two rules, reporting, NCMEC); lawyer to confirm ⚖ | M+C | L |
 | [~] | Cost guardrail: at most 2 GPUs at once (`SLWLRNR_MAX_GPUS`) — done. Modal budget / spend alert in the dashboard — Michael | M | L |
+| [x] | Showcase (`/showcase`): 53 of Michael's Create works, untagged, random order each visit, full-screen viewer. Add works: drop images in `Documents/slwlrnr-showcase` and ask Claude to regenerate | M+C | L |
 | [ ] | Saved blends: `blends` table + storage bucket | C | S |
+| [ ] | Member submissions to the Showcase: opt-in from saved blends, showcase licence in Terms, Privacy exception (results only, never sources), Michael approves each, known-image hash matching first ⚖ | M+C | later |
 | [ ] | Upscaler for Studio print-resolution downloads (`upscale.py` is a stub) — the Studio paywall copy currently mentions it as "to follow" | C | S |
 
 ## 4 · Learn
