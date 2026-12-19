@@ -53,7 +53,10 @@ export default function AboutPage() {
         <div className="mt-6 grid gap-8 lg:grid-cols-12 lg:gap-12">
           <div className="lg:col-span-7">
             <h1 className="display text-[2.5rem] sm:text-[3.5rem] lg:text-[4rem]">
-              SLWLRNR <span className="text-faint">(“Slow Learner”)</span>
+              SLWLRNR
+              <span className="mt-2 block text-[1rem] tracking-normal text-faint sm:text-[1.125rem]">
+                (“Slow Learner”)
+              </span>
             </h1>
             <p className="mt-6 text-[1.25rem] leading-snug sm:text-[1.5rem]">
               An ongoing study of nature, art and computation.
